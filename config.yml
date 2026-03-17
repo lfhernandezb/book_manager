@@ -1,0 +1,68 @@
+database:
+  url: sqlite:///./book_manager.db
+  connect_args:
+    check_same_thread: false
+
+auth:
+  secret_key: super_secret_key
+  algorithm: HS256
+  access_token_expire_minutes: 30
+  token_url: auth/login
+  admin_role: admin
+  default_user_role: user
+
+api:
+  title: Book Manager API
+  description: Backend project for book management with RBAC
+  version: 1.0.0
+  docs_url: /docs
+  redoc_url: /redoc
+  root_message: Welcome to Book Manager API! Visit /docs for Swagger documentation.
+
+seed:
+  users:
+    - username: admin
+      password: password
+      role: admin
+    - username: user
+      password: password
+      role: user
+  books:
+    - title: The Great Gatsby
+      author: F. Scott Fitzgerald
+      isbn: "9780743273565"
+    - title: "1984"
+      author: George Orwell
+      isbn: "9780451524935"
+    - title: To Kill a Mockingbird
+      author: Harper Lee
+      isbn: "9780061120084"
+
+tests:
+  database:
+    url: sqlite:///./test.db
+    connect_args:
+      check_same_thread: false
+  register_user:
+    username: testuser
+    password: testpassword
+    role: user
+  login_user:
+    username: loginuser
+    password: loginpassword
+    role: user
+  invalid_login:
+    username: wrong
+    password: wrong
+  admin_user:
+    username: admin1
+    password: password
+    role: admin
+  normal_user:
+    username: user1
+    password: password
+    role: user
+  book:
+    title: Test Book
+    author: Tester
+    isbn: "12345"
